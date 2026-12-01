@@ -10,5 +10,8 @@ public class Numbers05 {
         for (int i = 0; i < myNumbers.length; i++) {
             System.out.println(Arrays.deepToString(myNumbers)); 
         }
+        for (int i = 0; i < myNumbers.length; i++) {
+            System.out.println("Panjang baris ke-" + (i + 1) + ": " + myNumbers[i].length);
+        } 
     }
 }
