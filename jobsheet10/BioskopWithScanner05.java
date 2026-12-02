@@ -65,5 +65,6 @@ public class BioskopWithScanner05 {
             }
 
         } while (menu != 3);
+        reyhan.close();
     }
 }
