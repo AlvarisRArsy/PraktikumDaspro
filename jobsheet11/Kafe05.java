@@ -1,7 +1,7 @@
 package jobsheet11;
 public class Kafe05 {
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Menu("Budi", false);
     }
 
      public static void Menu(String namaPelangan, boolean isMember) {
