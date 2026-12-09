@@ -16,8 +16,8 @@ public class Kafe05 {
         System.out.print("Masukkan junmlah item yang ingin dipesan: ");
         int banyakItem = reyhan.nextInt();
 
-        int totalBayar = hitungTotalHarga05(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
+        hitungTotalHarga05(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan anda: Rp" );
     }
 
      public static void Menu(String namaPelangan, int jamKunjung, String member) {
