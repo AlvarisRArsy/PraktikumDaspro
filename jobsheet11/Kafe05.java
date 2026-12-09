@@ -10,6 +10,14 @@ public class Kafe05 {
         System.out.println("apakah anda terdaftar sebagai member? (y/n)");
         String member=reyhan.next();
         Menu(namaPelanggan, jamKunjung, member);
+
+        System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
+        int pilihanMenu = reyhan.nextInt();
+        System.out.print("Masukkan junmlah item yang ingin dipesan: ");
+        int banyakItem = reyhan.nextInt();
+
+        int totalBayar = hitungTotalHarga05(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
     }
 
      public static void Menu(String namaPelangan, int jamKunjung, String member) {
@@ -28,10 +36,16 @@ public class Kafe05 {
         System.out.println("2. cappuccino - Rp 20,000");
         System.out.println("3. Latte - Rp 22,000");
         System.out.println("4. teh Tarik - Rp 12,000");
-        System.out.println("5. Roti Bakar - Rp 10.000");
+        System.out.println("5. Roti Bakar - Rp 10,000");
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("=========================");
         System.out.println("Silakan pilih menu yang anda inginkan. ");
+    }
+
+    public static int hitungTotalHarga05(int pilihanMenu, int banyakItem) {
+        int [] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        int hargaTotal = hargaItems [pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
     }
 
 }
