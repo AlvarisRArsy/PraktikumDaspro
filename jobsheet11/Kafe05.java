@@ -9,7 +9,7 @@ public class Kafe05 {
         int jamKunjung=reyhan.nextInt();
         System.out.println("apakah anda terdaftar sebagai member? (y/n)");
         String member=reyhan.next();
-        Menu(namaPelanggan, jamKunjung, member);
+        Menu(namaPelanggan, jamKunjung);
 
         int totalBayar = 0;
         int pilihanMenu;
@@ -34,16 +34,24 @@ public class Kafe05 {
             totalBayar += hitungTotalHarga05(pilihanMenu, banyakItem);
 
         } while (true);
-        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar );
+        reyhan.nextLine(); 
+
+            System.out.print("Masukkan kode promo: ");
+            String kodePromo = reyhan.nextLine();
+
+            boolean isMember = member.equalsIgnoreCase("y");
+
+            int diskon = hitungDiskon(totalBayar, kodePromo, isMember);
+            int totalAkhir = totalBayar - diskon;
+
+            System.out.println("\nTotal Harga  : Rp " + totalBayar);
+            System.out.println("Diskon       : Rp " + diskon);
+            System.out.println("Total Bayar  : Rp " + totalAkhir);
     }
 
-     public static void Menu(String namaPelangan, int jamKunjung, String member) {
+     public static void Menu(String namaPelangan, int jamKunjung) {
         System.out.println("Selamat datang " + namaPelangan + "!");
         System.out.println("Anda datang jam " + jamKunjung);
-        if (member.equalsIgnoreCase("y") ) {
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-
         if (jamKunjung>13&&jamKunjung<17) {
             System.out.println("Happy Hour! Diskon 20% untuk semua minuman");        
         }
@@ -67,6 +75,24 @@ public class Kafe05 {
             }
 
              return hargaItems[pilihanMenu - 1] * banyakItem;   
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+    int diskon = 0;
+
+    if (kodePromo.equalsIgnoreCase("DISKON50")) {
+        diskon += total * 50 / 100;
+    } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+        diskon += total * 30 / 100;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+
+    if (isMember) {
+        diskon += total * 10 / 100;
+    }
+
+    return diskon;
     }
 
 }
