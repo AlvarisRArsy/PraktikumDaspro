@@ -12,12 +12,20 @@ public class HitungBalok05 {
         System.out.println("Masukkkan tinggi");
         t=reyhan.nextInt();
 
-        L = p*l;
+        L = hitungLuas(p,l);
         System.out.println("Luas persegi panjang adalah " + L);
-        vol = p * l * t;
+        vol = hitungVolume(t,p,l);
         System.out.println("Volume balok adalah " + vol);
-
         reyhan.close();
+    }
 
+    static int hitungLuas(int pjg, int lb) {
+        int Luas = pjg * lb;
+        return Luas;
+    }
+
+    static int hitungVolume(int tinggi, int a, int b){
+        int volume = hitungLuas(a,b)*tinggi;
+        return volume;
     }
 }
