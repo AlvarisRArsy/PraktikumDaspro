@@ -11,12 +11,29 @@ public class Kafe05 {
         String member=reyhan.next();
         Menu(namaPelanggan, jamKunjung, member);
 
-        System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = reyhan.nextInt();
-        System.out.print("Masukkan junmlah item yang ingin dipesan: ");
-        int banyakItem = reyhan.nextInt();
+        int totalBayar = 0;
+        int pilihanMenu;
 
-        int totalBayar = hitungTotalHarga05(pilihanMenu, banyakItem);
+        do {
+
+            System.out.print("\nMasukkan nomor menu (1-6, 0 untuk selesai): ");
+            pilihanMenu = reyhan.nextInt();
+
+            if (pilihanMenu == 0) {
+                break;
+            }
+
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = reyhan.nextInt();
+
+            totalBayar += hitungTotalHarga05(pilihanMenu, banyakItem);
+
+        } while (true);
         System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar );
     }
 
@@ -44,8 +61,12 @@ public class Kafe05 {
 
     public static int hitungTotalHarga05(int pilihanMenu, int banyakItem) {
         int [] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
-        int hargaTotal = hargaItems [pilihanMenu - 1] * banyakItem;
-      
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                return 0;
+            }
+
+             return hargaItems[pilihanMenu - 1] * banyakItem;   
     }
 
 }
