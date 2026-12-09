@@ -147,6 +147,7 @@ public class RekapLaundry05 {
                 + hari[idxHari]);
 
         hitungPendapatan(data);
+        
     }
     
 }
