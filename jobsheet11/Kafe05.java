@@ -4,23 +4,25 @@ public class Kafe05 {
     public static void main(String[] args) {
         Scanner reyhan = new Scanner (System.in);
         System.out.println("Masukkan nama anda:");
-        String namaPelanggan=reyhan.nextLine();
+        String namaPelanggan=reyhan.next();
         System.out.println("Jam kunjung anda (jam saja, tanpa menit): ");
         int jamKunjung=reyhan.nextInt();
         System.out.println("apakah anda terdaftar sebagai member? (y/n)");
-        String member=reyhan.nextLine();
+        String member=reyhan.next();
         Menu(namaPelanggan, jamKunjung, member);
     }
 
      public static void Menu(String namaPelangan, int jamKunjung, String member) {
         System.out.println("Selamat datang " + namaPelangan + "!");
         System.out.println("Anda datang jam " + jamKunjung);
-        if (jamKunjung>13&&jamKunjung<17) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-        }
-        if (member=="y"||member=="Y" ) {
+        if (member.equalsIgnoreCase("y") ) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
+
+        if (jamKunjung>13&&jamKunjung<17) {
+            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");        
+        }
+        
         System.out.println("=====MENU RESTO KAFE=====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. cappuccino - Rp 20,000");
