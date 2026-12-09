@@ -1,0 +1,23 @@
+package jobsheet11;
+import java.util.Scanner;
+public class HitungBalok05 {
+    public static void main(String[] args) {
+        Scanner reyhan = new Scanner (System.in);
+        int p, l, t, L, vol;
+
+        System.out.println("masukkan panjang");
+        p=reyhan.nextInt();
+        System.out.println("Masukkan lebar");
+        l=reyhan.nextInt();
+        System.out.println("Masukkkan tinggi");
+        t=reyhan.nextInt();
+
+        L = p*l;
+        System.out.println("Luas persegi panjang adalah " + L);
+        vol = p * l * t;
+        System.out.println("Volume balok adalah " + vol);
+
+        reyhan.close();
+
+    }
+}
