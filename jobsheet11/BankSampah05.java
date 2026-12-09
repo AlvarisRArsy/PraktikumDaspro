@@ -76,6 +76,7 @@ public class BankSampah05 {
                 + " kg");
 
         reyhan.close();
+        
     }
 }
 
