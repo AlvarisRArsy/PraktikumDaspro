@@ -1,6 +1,6 @@
 package PembahasanLat15;
 import java.util.Scanner;
-public class TaufiqCode {
+public class nilaiMhs05 {
     public static void main(String[] args) {
         Scanner reyhan=new Scanner (System.in);
         Scanner han=new Scanner (System.in);
