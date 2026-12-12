@@ -63,7 +63,7 @@ public class Pegawai05 {
     }
 
     public static int cariJamTerbanyak (int jamKerja[]){
-        int maxJam=0;
+        int maxJam = 0;
         for (int i = 1; i < 5; i++) {
             if (jamKerja[i] > maxJam) {
                 maxJam = jamKerja[i];
