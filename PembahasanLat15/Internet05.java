@@ -24,7 +24,6 @@ public class Internet05 {
         System.out.println("Status jaringan: " + status);
 
         reyhan.close();
-
     }
 
     public static double hitungRataRata (double hasilUji[], int jmlGagal){
