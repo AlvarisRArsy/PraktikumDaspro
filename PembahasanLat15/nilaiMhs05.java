@@ -13,9 +13,9 @@ public class nilaiMhs05 {
         jumlahMhs=0;
         jumlahlulus=0;
         jumlahTidaklulus=0;
-            
+       
        do {
-        totalTugas=0;
+         totalTugas=0;
          System.out.print("Masukkan nama:");
          nama=han.nextLine();
          jumlahMhs++;
